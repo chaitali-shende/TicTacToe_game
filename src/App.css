@@ -1,0 +1,91 @@
+#main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+    background-color: #569eb6;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* ===== Game Grid ===== */
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(80px, 1fr));
+    gap: 0.8rem;
+    width: min(90vw, 400px);
+}
+
+.cell {
+    aspect-ratio: 1 / 1;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    color: #fff;
+    font-size: clamp(2rem, 6vw, 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+}
+
+.cell:not(:empty) {
+    background: rgba(255, 255, 255, 0.4);
+    cursor: default;
+}
+
+
+/* ===== Restart Button ===== */
+
+button {
+    padding: 0.7rem 1.5rem;
+    background: #ff4b2b;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background: #ff416c;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* ===== Heading ===== */
+
+#main h1 {
+    color: #fff;
+    font-size: clamp(2rem, 6vw, 3rem);
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
+
+
+/* Small screens */
+
+@media (max-width: 500px) {
+    #game {
+        gap: 0.6rem;
+        width: min(95vw, 350px);
+    }
+}
